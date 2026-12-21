@@ -301,6 +301,40 @@ body.nofx .card,body.nofx .cartp,body.nofx .pc,body.nofx aside,body.nofx .mbox,b
  body .pc{border-radius:20px;padding:5px}.pimg{border-radius:15px}
  body main{padding-bottom:170px}
 }
+/* ===================== الشريط العلوي والقائمة الديناميكية (v5) ===================== */
+aside{display:none!important}
+.content{min-height:100vh}
+.top{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px 22px;-webkit-app-region:drag;app-region:drag}
+.top button,.top .chipst,.top input,.top a{-webkit-app-region:no-drag;app-region:no-drag}
+.tbrand{display:flex;align-items:center;gap:10px;min-width:0}.tbrand .brandlogo{width:38px;height:38px;border-radius:12px;flex-shrink:0;overflow:hidden}.tbrand .brandlogo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tbrand b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbrand small{display:block;color:var(--mute);font-size:11.5px}
+.tmid{text-align:center;min-width:0}.tmid h1{margin:0;font-size:17px;font-weight:700}.tmid .sub{font-size:12px;color:var(--mute);margin-top:1px}
+.topact{justify-content:flex-end;flex-wrap:nowrap}
+.uchip .avatar{width:24px;height:24px;font-size:11px}
+#dock{position:sticky;top:66px;z-index:29;display:flex;justify-content:center;pointer-events:none;margin:0 0 10px;transition:transform .38s cubic-bezier(.2,.85,.25,1),opacity .28s}
+#dock.hide{transform:translateY(-150%);opacity:0}
+.dk{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:6px;border-radius:26px;background:var(--sheen),rgba(255,255,255,.58);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gline);box-shadow:var(--gshadow),0 18px 40px -22px rgba(20,56,50,.45)}
+.dk button{position:relative;border:0;background:none;height:46px;min-width:46px;padding:0 13px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink2);font-weight:600;font-size:13.5px;transition:background .2s,color .2s,transform .18s cubic-bezier(.2,.85,.25,1),padding .25s}
+.dk button span.lb{display:none;white-space:nowrap}
+.dk button:hover{background:rgba(255,255,255,.65);transform:translateY(-2px) scale(1.06)}
+.dk button.on{background:linear-gradient(180deg,#fff,rgba(255,255,255,.78));color:var(--pri-d);box-shadow:inset 0 1px 0 #fff,0 8px 18px -10px rgba(46,125,111,.6);transform:none}
+.dk button.on span.lb{display:inline}
+.dk button.on svg.i{color:var(--pri)}
+.dk button[data-tip]:not(.on):hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:rgba(30,42,45,.9);color:#fff;font-size:12px;font-weight:500;padding:5px 11px;border-radius:10px;white-space:nowrap;pointer-events:none;z-index:5}
+.dk .sep{width:1px;height:26px;background:rgba(30,60,56,.12);margin:0 5px}
+.dk .badge{position:absolute;top:3px;left:3px;font-size:10px;padding:0 5px;margin:0}
+@media(min-width:1600px){.dk button span.lb{display:inline}}
+.pagehead{display:none}
+/* شريط النافذة (عند التثبيت كتطبيق على الحاسوب) */
+@media (display-mode: window-controls-overlay){
+ .top{position:fixed;left:env(titlebar-area-x,0);top:env(titlebar-area-y,0);width:env(titlebar-area-width,100%);height:env(titlebar-area-height,40px);padding:0 10px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;grid-template-columns:1fr auto 1fr}
+ .content{padding-top:calc(env(titlebar-area-height,40px) + 6px)}
+ #dock{top:calc(env(titlebar-area-height,40px) + 4px)}
+ .tbrand .brandlogo{width:24px;height:24px;border-radius:7px}.tbrand b{font-size:13px}.tbrand small,.tmid .sub{display:none}.tmid h1{font-size:13.5px}
+ .top .chipst{padding:3px 9px;font-size:11.5px;box-shadow:none}.top .chipst svg.i{width:13px;height:13px}
+}
+@media (display-mode: standalone),(display-mode: window-controls-overlay){#instCard{display:none}}
+@media(max-width:800px){.top{grid-template-columns:1fr auto;padding:12px 14px}.tbrand{display:none}.tmid{text-align:right}#dock{display:none}}
 /* ===== المزامنة والماسح والهاتف ===== */
 .dot.warn{background:var(--acc);box-shadow:0 0 0 3px var(--acc-s)}.dot.err{background:var(--red);box-shadow:0 0 0 3px var(--red-s)}
 #scanner{display:none;position:fixed;inset:0;z-index:90;background:#000;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px;gap:14px}
@@ -360,7 +394,9 @@ body.nofx .card,body.nofx .cartp,body.nofx .pc,body.nofx aside,body.nofx .mbox,b
 .ph3 .sR{align-items:flex-start;text-align:right}.ph3 .sC{align-items:center;text-align:center}.ph3 .sL{align-items:flex-end;text-align:left}
 .pdoc.ticket .ph3{flex-direction:column;align-items:stretch}.pdoc.ticket .ph3>div{align-items:center;text-align:center}.pdoc.ticket .ph3>div:empty{display:none}
 .plogo{object-fit:contain;max-width:100%}
-.pshop h2{margin:0;font-size:18px}.pdoc.ticket .pshop h2{font-size:15px}.pshop div{font-size:12px}
+.pshop h2{margin:0;font-size:18px}.pdoc.ticket .pshop h2{font-size:15px}
+#layCard .pvwrap{position:sticky;top:150px}
+@media(min-width:801px){#toast{top:auto!important;bottom:22px;left:50%!important;transform:translateX(-50%);align-items:center}}.pshop div{font-size:12px}
 .pdate{font-size:12px}
 .ptitle{text-align:center;font-size:18px;font-weight:800;margin:10px 0;border:2px solid #000;padding:6px}
 .ptot td{border:0!important;padding:3px 4px}
@@ -387,16 +423,17 @@ body.nofx .card,body.nofx .cartp,body.nofx .pc,body.nofx aside,body.nofx .mbox,b
     <h1 id="lgShop">مرحباً بك</h1><div class="mute">أدخل رمز الدخول الخاص بك</div>
     <input id="pin" class="pinin" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')login()">
     <button class="btn lg" style="width:100%" onclick="login()">دخول</button>
-    <div class="mute small" style="margin-top:18px;line-height:1.9">أول دخول: المدير <b>1234</b> — العامل <b>0000</b><br>غيّرهما من الإعدادات</div><div class="mute small" style="margin-top:22px;opacity:.7">الإصدار 4.1</div>
+    <div class="mute small" style="margin-top:18px;line-height:1.9">أول دخول: المدير <b>1234</b> — العامل <b>0000</b><br>غيّرهما من الإعدادات</div><div class="mute small" style="margin-top:22px;opacity:.7">الإصدار 5.0</div>
   </div></div>
 </div>
 
 <div id="app">
   <aside><div class="brand"><div class="brandlogo" id="sbLogo"></div><div><b>ديكور برو</b><small id="shopName"></small></div></div><nav id="nav"></nav><div class="who" id="who"></div></aside>
-  <div class="content"><header class="top"><div><h1 id="ptitle"></h1><div class="sub" id="psub"></div></div><div class="topact" id="topact"></div></header><main id="main"></main></div>
+  <div class="content"><header class="top"><div class="tbrand"><div class="brandlogo" id="tbLogo"></div><div><b id="tbShop">ديكور برو</b><small id="tbSub">نظام تسيير المحل</small></div></div><div class="tmid"><h1 id="ptitle"></h1><div class="sub" id="psub"></div></div><div class="topact" id="topact"></div></header><nav id="dock"></nav><main id="main"></main></div>
 </div>
 <div id="pairScr" class="pairscr"><div class="lgcard"><div class="brandlogo" style="width:56px;height:56px;border-radius:16px;margin-bottom:14px" id="prLogo"></div><h1 style="margin:0 0 6px;font-size:22px">ربط الهاتف بالمحل</h1><p class="mute small" style="line-height:1.9">على حاسوب المحل افتح: <b>الإعدادات ← تطبيق الهاتف والمزامنة ← ربط هاتف جديد</b>، ثم امسح الرمز الظاهر.</p>
- <button class="btn lg" style="width:100%" onclick="scanOpen(pairDevice)" id="prScan"></button><label>أو الصق رابط الربط</label><div class="row"><input id="pairIn" style="direction:ltr"><button class="btn sec" onclick="pairDevice(val('pairIn'))">ربط</button></div><div id="pairMsg" class="small" style="margin-top:12px;color:var(--pri-d);font-weight:600"></div></div></div>
+ <button class="btn lg" style="width:100%" onclick="scanOpen(pairDevice)" id="prScan"></button><label>أو الصق رابط الربط</label><div class="row"><input id="pairIn" style="direction:ltr"><button class="btn sec" onclick="pairDevice(val('pairIn'))">ربط</button></div><div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><b style="font-size:14px">على حاسوب المحل لأول مرة؟</b><p class="mute small" style="margin:6px 0 10px;line-height:1.8">انقل بياناتك من البرنامج القديم بالنسخة الاحتياطية (الإعدادات ← تنزيل نسخة احتياطية)، أو ابدأ محلاً جديداً.</p><div class="row"><label class="btn sec" style="margin:0">${I('upload')} استرجاع نسخة احتياطية<input type="file" accept=".json" style="display:none" onchange="setupImport(this.files[0])"></label><button class="btn sec" onclick="setupLocal()">بدء محل جديد</button></div></div>
+ <div id="pairMsg" class="small" style="margin-top:12px;color:var(--pri-d);font-weight:600"></div></div></div>
 <div id="scanner"><video id="scanV" playsinline muted></video><div class="scanframe"></div>
 <div class="scanglass" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b id="scanTitle">مسح الكود بار</b><small id="scanSub"></small></div><span class="scancnt" id="scanCnt" style="display:none"></span></div>
 <div class="scanglass"><div class="row" style="flex-wrap:nowrap"><input id="scanManual" placeholder="أو اكتب الكود يدوياً" inputmode="numeric" style="direction:ltr" onkeydown="if(event.key==='Enter')scanManualGo()"><button class="btn" onclick="scanManualGo()">إدخال</button></div><div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="btn sec" id="torchBtn" style="display:none;flex:0 0 auto" onclick="torch()">الإضاءة</button><button class="btn sec" style="flex:1" onclick="scanClose()">إنهاء</button></div></div></div>
@@ -459,7 +496,7 @@ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0
 const I=(n,s)=>`<svg class="i" ${s?`style="width:${s}px;height:${s}px"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;
 const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="9" y="9" width="24" height="9" rx="3" fill="#f2c08d"/><path d="M33 13.5h4v9l-13 2.5v4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="21.5" y="28" width="5" height="11" rx="2" fill="#fff"/><path d="M12 18v5a1.5 1.5 0 0 0 3 0v-5" fill="#f2c08d"/></svg>`;
 document.getElementById('sbLogo').innerHTML=LOGO(30);document.getElementById('prLogo').innerHTML=LOGO(38);document.getElementById('prScan').innerHTML=I('camera')+' مسح رمز الربط بالكاميرا';document.getElementById('camBtns').innerHTML=`<button class="btn lg" onclick="camShot()">${I('camera')} التقاط الصورة</button><button class="btn sec lg" onclick="camClose()">إلغاء</button>`;
-const APP_VER='4.1';document.getElementById('lgLogo').innerHTML=LOGO(44);
+const APP_VER='5.0';document.getElementById('lgLogo').innerHTML=LOGO(44);
 
 /* ================== البيانات ================== */
 const KEY='decorpro_db_v1';
@@ -521,14 +558,22 @@ const NAV=[['','الرئيسية'],['dash','لوحة التحكم','dash','a'],[
 const SUB={dash:'نظرة عامة على نشاط المحل اليوم',pos:'امسح الكود بار أو اختر المنتج — F2 للبحث',scale:'بيع الطلاء بالوزن وطباعة ملصقات الألوان',waiting:'زبائن ينتظرون إكمال طلباتهم',proforma:'عروض الأسعار الرسمية للزبائن',products:'إدارة السلع والأسعار والكميات',alerts:'منتجات وصلت إلى حد التنبيه',purchase:'إدخال السلع من الموردين',customers:'متابعة ديون الزبائن والتسديدات',suppliers:'متابعة المستحقات للموردين',invoices:'كل الفواتير ووصولات الدفع',expenses:'مصاريف المحل اليومية',reports:'المداخيل والأرباح حسب الفترة',settings:'معلومات المحل والمستخدمين والطابعة والميزان'};
 const navOK=n=>n[3]==='*'||isAdmin();
 function buildNav(){let h='',sec='';NAV.forEach(n=>{if(!n[0]){sec=n[1];return}if(!navOK(n))return;if(sec){h+=`<div class="navsec">${sec}</div>`;sec=''}h+=`<button class="nav ${n[0]===view?'on':''}" title="${n[1]}" onclick="go('${n[0]}')">${I(n[2])}<span>${n[1]}</span>${badge(n[0])}</button>`});$('#nav').innerHTML=h;
- buildMNav();
+ buildMNav();buildDock();brandUI();
  $('#who').innerHTML=`<div class="avatar">${esc(me.name.trim()[0]||'م')}</div><div><b>${esc(me.name)}</b><small>${isAdmin()?'مدير المحل':'عامل'}</small></div><button class="ib" title="تسجيل الخروج" onclick="logout()">${I('logout')}</button>`}
 function buildMNav(){const keys=isAdmin()?['dash','pos','scale','customers']:['pos','scale','waiting','customers'];
  $('#mnav').innerHTML=keys.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button class="${view===k?'on':''}" onclick="go('${k}')">${I(n[2],22)}<span>${{dash:'الرئيسية',pos:'البيع',scale:'الميزان',customers:'الزبائن',waiting:'الانتظار'}[k]}</span>${badge(k)}</button>`}).join('')+`<button class="${keys.includes(view)?'':'on'}" onclick="moreMenu()">${I('more',22)}<span>المزيد</span>${badge('alerts')}</button>`}
+function brandUI(){const s=db.settings;const l=$('#tbLogo');if(l)l.innerHTML=s.logo?`<img src="${s.logo}" alt="">`:LOGO(24);const n=$('#tbShop');if(n)n.textContent=s.shop||'ديكور برو';document.title=(s.shop||'ديكور برو')+' — ديكور برو'}
+const DOCK_A=['dash','pos','scale','waiting','proforma','products','purchase','customers','invoices','reports'],DOCK_W=['pos','scale','waiting','proforma','customers','invoices'];
+function buildDock(){const d=$('#dock');if(!d||!me)return;const keys=isAdmin()?DOCK_A:DOCK_W;const inMain=keys.includes(view);
+ d.innerHTML=`<div class="dk">${keys.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button class="${view===k?'on':''}" data-tip="${n[1]}" onclick="go('${k}')">${I(n[2],20)}<span class="lb">${n[1]}</span>${badge(k)}</button>`}).join('')}<span class="sep"></span><button class="${inMain?'':'on'}" data-tip="المزيد" onclick="moreMenu()">${I('more',20)}<span class="lb">${inMain?'المزيد':((NAV.find(x=>x[0]===view)||[])[1]||'')}</span>${badge('alerts')}</button></div>`}
+const dockY=new WeakMap();
+document.addEventListener('scroll',e=>{const t=e.target===document?document.scrollingElement:e.target;if(!t||typeof t.scrollTop!=='number')return;const d=$('#dock');if(!d)return;const y=t.scrollTop,ly=dockY.get(t)||0;
+ if(y>ly+8&&y>90)d.classList.add('hide');else if(y<ly-8||y<30)d.classList.remove('hide');dockY.set(t,y)},true);
+document.addEventListener('mousemove',e=>{if(e.clientY<140){const d=$('#dock');if(d&&d.classList.contains('hide'))d.classList.remove('hide')}},{passive:true});
 function moreMenu(){modal(`${I('grid')} القائمة`,`<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;padding-top:12px">${NAV.filter(n=>n[0]&&navOK(n)).map(n=>`<button class="btn sec" style="justify-content:flex-start;padding:14px" onclick="closeM();go('${n[0]}')">${I(n[2])} ${n[1]} ${badge(n[0])}</button>`).join('')}<button class="btn sec" style="justify-content:flex-start;padding:14px;color:var(--red)" onclick="logout()">${I('logout')} تسجيل الخروج</button></div>`,'')}
 function badge(v){if(v==='alerts'){const c=lowStock().length;return c?`<span class="badge">${c}</span>`:''}if(v==='waiting'&&db.waiting.length)return `<span class="badge acc">${db.waiting.length}</span>`;return ''}
 function topbar(){const n=NAV.find(x=>x[0]===view);$('#ptitle').textContent=n?n[1]:'';$('#psub').textContent=SUB[view]||'';
- $('#topact').innerHTML=`<span class="chipst" id="syncChip" style="display:none;cursor:pointer" onclick="syncNow();isAdmin()&&go('settings')"></span><button class="chipst hidem" title="إظهار/إخفاء القائمة" onclick="toggleSide()">${I('panel',15)}</button><span class="chipst" id="scaleChip" style="cursor:pointer" onclick="scale.connected?go('scale'):scaleConnect()"><span class="dot ${scale.connected?'on':''}"></span>${I('scale',15)} ${scale.connected?'الميزان متصل':'الميزان غير متصل'}</span><span class="chipst hidem">${I('calendar',15)} ${dstr()}</span>`;syncBadge()}
+ $('#topact').innerHTML=`<span class="chipst" id="syncChip" style="display:none;cursor:pointer" onclick="syncNow();isAdmin()&&go('settings')"></span><span class="chipst" id="scaleChip" style="cursor:pointer" onclick="scale.connected?go('scale'):scaleConnect()"><span class="dot ${scale.connected?'on':''}"></span>${I('scale',15)} ${scale.connected?'الميزان متصل':'الميزان غير متصل'}</span><span class="chipst hidem">${I('calendar',15)} ${dstr()}</span><button class="chipst uchip hidem" onclick="moreMenu()" title="${esc(me.name)}"><span class="avatar">${esc(me.name.trim()[0]||'م')}</span>${esc(me.name)}</button>`;syncBadge();const d=$('#dock');if(d)d.classList.remove('hide')}
 let sideMini=false;function toggleSide(){sideMini=!sideMini;$('#app').classList.toggle('collapsed',sideMini)}
 function go(v){const n=NAV.find(x=>x[0]===v);if(!n||!navOK(n))v='pos';if((v==='pos')!==(view==='pos')||!$('#main').innerHTML){sideMini=v==='pos';$('#app').classList.toggle('collapsed',sideMini)}view=v;buildNav();topbar();V[v]();window.scrollTo(0,0)}
 const V={};
@@ -803,7 +848,7 @@ function statement(k,id){const p=plist(k).find(x=>x.id===id);modal(`${I('file')}
 
 /* ================== الفواتير والإرجاع ================== */
 let fT='',fFrom='',fTo='',fQ='';
-function invTable(list){return `<table><thead><tr><th>الرقم</th><th>النوع</th><th>التاريخ</th><th>الطرف</th><th>المبلغ</th><th>المدفوع</th><th>المستخدم</th><th></th></tr></thead><tbody>${list.map(i=>`<tr><td><b>${i.no}</b>${i.ref?`<div class="small mute">مرجع: ${i.ref}</div>`:''}</td><td><span class="tag ${i.type}">${TYPES[i.type].replace(' (Proforma)','')}</span></td><td class="small">${i.date}<br><span class="mute">${i.time}</span></td><td>${esc(i.partyName)||'<span class="mute">نقدي</span>'}</td><td><b>${num(i.total)}</b></td><td>${i.type==='proforma'?'—':num(i.paid)}</td><td class="small mute">${esc(i.user)}</td><td class="nowrap"><button class="ib" title="طباعة" onclick="printInv(invById('${i.id}'))">${I('printer')}</button>${i.type==='sale'?`<button class="ib" title="وصل تسليم بدون أسعار" onclick="printInv(invById('${i.id}'),{noPrices:true,title:'وصل تسليم (Bon de livraison)'})">${I('truck')}</button>`:''}${i.type==='sale'&&isAdmin()?`<button class="ib del" title="إرجاع" onclick="returnModal('${i.id}')">${I('undo')}</button>`:''}${i.type==='proforma'&&i.status!=='converted'?`<button class="ib" title="تحويل لبيع" onclick="convertPf('${i.id}')">${I('swap')}</button>`:''}</td></tr>`).join('')||empty('لا توجد فواتير',8)}</tbody></table>`}
+function invTable(list){return `<table><thead><tr><th>الرقم</th><th>النوع</th><th>التاريخ</th><th>الطرف</th><th>المبلغ</th><th>المدفوع</th><th>المستخدم</th><th></th></tr></thead><tbody>${list.map(i=>`<tr><td><b>${i.no}</b>${i.ref?`<div class="small mute">مرجع: ${i.ref}</div>`:''}</td><td><span class="tag ${i.type}">${TYPES[i.type].replace(' (Proforma)','')}</span></td><td class="small">${i.date}<br><span class="mute">${i.time}</span></td><td>${esc(i.partyName)||'<span class="mute">نقدي</span>'}</td><td><b>${num(i.total)}</b></td><td>${i.type==='proforma'?'—':num(i.paid)}</td><td class="small mute">${esc(i.user)}</td><td class="nowrap"><button class="ib" title="طباعة" onclick="printInv(invById('${i.id}'))">${I('printer')}</button>${i.type==='sale'?`<button class="ib" title="وصل تسليم بدون أسعار" onclick="printInv(invById('${i.id}'),{noPrices:true,title:T('delivery')})">${I('truck')}</button>`:''}${i.type==='sale'&&isAdmin()?`<button class="ib del" title="إرجاع" onclick="returnModal('${i.id}')">${I('undo')}</button>`:''}${i.type==='proforma'&&i.status!=='converted'?`<button class="ib" title="تحويل لبيع" onclick="convertPf('${i.id}')">${I('swap')}</button>`:''}</td></tr>`).join('')||empty('لا توجد فواتير',8)}</tbody></table>`}
 V.invoices=()=>{const t=dstr();if(!isAdmin()){fFrom=fTo=t}const q=norm(fQ);const list=db.invoices.filter(i=>(!fT||i.type===fT)&&(!fFrom||i.date>=fFrom)&&(!fTo||i.date<=fTo)&&(!q||norm(i.no+' '+i.partyName).includes(q))).reverse();
  main(`<div class="card"><div class="row"><div><label>النوع</label><select onchange="fT=this.value;V.invoices()"><option value="">الكل</option>${Object.keys(TYPES).map(k=>`<option value="${k}" ${fT===k?'selected':''}>${TYPES[k]}</option>`).join('')}</select></div>${isAdmin()?`<div><label>من</label><input type="date" value="${fFrom}" onchange="fFrom=this.value;V.invoices()"></div><div><label>إلى</label><input type="date" value="${fTo}" onchange="fTo=this.value;V.invoices()"></div>`:''}<div><label>بحث</label><input value="${esc(fQ)}" placeholder="رقم أو اسم" onchange="fQ=this.value;V.invoices()"></div></div></div>
  <div class="card">${invTable(list)}</div>${isAdmin()?`<div class="card"><h3>${I('cash')} وصولات الدفع (تسديد الديون)</h3><table><thead><tr><th>الرقم</th><th>النوع</th><th>التاريخ</th><th>الطرف</th><th>المبلغ</th><th></th></tr></thead><tbody>${db.payments.slice(-30).reverse().map(p=>`<tr><td><b>${p.no}</b></td><td><span class="tag ${p.kind==='customer'?'ok':'purchase'}">${p.kind==='customer'?'تحصيل من زبون':'دفع لمورد'}</span></td><td class="small">${p.date} ${p.time}</td><td>${esc(p.partyName)}</td><td><b>${num(p.amount)}</b></td><td><button class="ib" onclick="printPay(db.payments.find(x=>x.id==='${p.id}'))">${I('printer')}</button></td></tr>`).join('')||empty('لا يوجد',6)}</tbody></table></div>`:''}`)};
@@ -850,6 +895,7 @@ V.settings=()=>{const s=db.settings;main(`<div class="card"><h3>${I('building')}
  <div class="row"><div><label>عرض الملصق (مم)</label><input id="sLW" type="number" value="${s.lblW}"></div><div><label>ارتفاع الملصق (مم)</label><input id="sLH" type="number" value="${s.lblH}"></div><div><label>بادئة الكود الموزون (رقمان)</label><input id="sWP" maxlength="2" value="${esc(s.wPrefix)}"></div></div></div>
  <div class="card"><h3>${I('scale')} الميزان الإلكتروني</h3><p class="mute small">يُربط الميزان عبر منفذ USB أو COM (RS-232). اضبط سرعة الاتصال حسب دليل الميزان (غالباً 9600).</p><div class="row"><div><label>سرعة الاتصال (Baud rate)</label><select id="sBd">${[1200,2400,4800,9600,19200,38400,57600,115200].map(b=>`<option ${+s.baud===b?'selected':''}>${b}</option>`).join('')}</select></div><div><label>وحدة القراءة الافتراضية</label><select id="sSU"><option value="kg" ${s.scaleUnit==='kg'?'selected':''}>كيلوغرام</option><option value="g" ${s.scaleUnit==='g'?'selected':''}>غرام</option></select></div><div><label>أمر طلب الوزن (اختياري)</label><input id="sSC" value="${esc(s.scaleCmd)}" placeholder="مثل: W أو P\\r"></div></div>
  <div class="row" style="margin-top:14px"><button class="btn" onclick="saveSet()">${I('check')} حفظ كل الإعدادات</button><button class="btn sec" onclick="printLabels({name:'ملصق تجريبي',color:'RAL 9010 أبيض نقي',w:2.5,unitPrice:220,total:550,date:dstr(),code:ean13('220000102500'.slice(0,12))},1)">${I('tag')} طباعة ملصق تجريبي</button></div></div>
+ ${installCard()}
  ${syncCard()}
  ${layoutCard()}
  <div class="card"><h3>${I('palette')} المظهر</h3><label style="display:flex;gap:10px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" style="width:auto" ${db.settings.fx!==false?'checked':''} onchange="db.settings.fx=this.checked;save();applyFx()"> تأثيرات الزجاج السائل والخلفية المتحركة <span class="mute small">(أوقفها إذا كان هذا الجهاز بطيئاً)</span></label></div>
@@ -865,20 +911,31 @@ function importDB(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{con
 function resetAll(){if(!confirm('سيتم مسح كل البيانات نهائياً! هل أخذت نسخة احتياطية؟'))return;if(!confirm('تأكيد أخير: مسح كل المبيعات والمنتجات والديون نهائياً؟'))return;localStorage.removeItem(KEY);location.reload()}
 
 /* ================== تصميم المطبوعات ================== */
+const TXT_DEF={sale:'فاتورة بيع',purchase:'فاتورة شراء',return:'فاتورة إرجاع',proforma:'فاتورة شكلية (Proforma)',delivery:'وصل تسليم (Bon de livraison)',pay_in:'وصل استلام دفعة',pay_out:'وصل دفع لمورد',no:'رقم',date:'التاريخ',customer:'الزبون',supplier:'المورد',cash_customer:'زبون نقدي',col_item:'البيان',col_qty:'الكمية',col_price:'السعر',col_amount:'المبلغ',subtotal:'المجموع',discount:'التخفيض',net:'الصافي للدفع',paid:'المدفوع',rest:'المتبقي (دين)',balance:'رصيد الزبون الحالي',sign_customer:'إمضاء الزبون',sign_shop:'الختم والإمضاء',seller:'البائع',phone:'الهاتف',color:'اللون',proforma_note:'هذه فاتورة شكلية (عرض سعر) ولا تُعتبر فاتورة نهائية.'};
+const TXT_LBL={sale:'عنوان فاتورة البيع',purchase:'عنوان فاتورة الشراء',return:'عنوان فاتورة الإرجاع',proforma:'عنوان الفاتورة الشكلية',delivery:'عنوان وصل التسليم',pay_in:'عنوان وصل استلام دفعة',pay_out:'عنوان وصل الدفع لمورد',no:'كلمة «رقم»',date:'كلمة «التاريخ»',customer:'كلمة «الزبون»',supplier:'كلمة «المورد»',cash_customer:'الزبون بدون اسم',col_item:'عمود البيان',col_qty:'عمود الكمية',col_price:'عمود السعر',col_amount:'عمود المبلغ',subtotal:'المجموع',discount:'التخفيض',net:'الصافي للدفع',paid:'المدفوع',rest:'المتبقي',balance:'رصيد الزبون',sign_customer:'خانة إمضاء الزبون',sign_shop:'خانة ختم المحل',seller:'كلمة «البائع»',phone:'كلمة «الهاتف»',color:'كلمة «اللون»',proforma_note:'ملاحظة الفاتورة الشكلية'};
+const T=k=>{const t=(db.settings.texts||{})[k];return t&&String(t).trim()?t:TXT_DEF[k]};
+function setTxt(k,v){db.settings.texts=Object.assign({},db.settings.texts||{},{[k]:v});save();renderPv()}
+function setShop(k,v){db.settings[k]=v;save();brandUI();renderPv();if(k==='shop')$('#shopName')&&($('#shopName').textContent=v)}
 const lay=()=>Object.assign({logoPos:'left',logoSize:'m',infoPos:'right',datePos:'left',lblLogo:false},db.settings.layout||{});
 function setLay(k,v){db.settings.layout=Object.assign(lay(),{[k]:v});save();refreshLay()}
-function refreshLay(){const c=$('#layCard');if(c){c.outerHTML=layoutCard();renderPv()}}
+function refreshLay(){const c=$('#layCard');if(c){const op=c.querySelector('details')&&c.querySelector('details').open;c.outerHTML=layoutCard();if(op)$('#layCard details').open=true;renderPv()}brandUI()}
 function logoFile(f){if(!f)return;const r=new FileReader();r.onload=async()=>{const d=await resizeImg(r.result,500,'png');if(!d)return toast('تعذّر قراءة الصورة','err');db.settings.logo=d;save();refreshLay();toast('تم حفظ الشعار','ok')};r.readAsDataURL(f)}
 let pvFmt='a4';
 function layoutCard(){const s=db.settings,L=lay();const seg=(k,opts)=>`<div class="segs">${opts.map(([v,t])=>`<button class="${L[k]===v?'on':''}" onclick="setLay('${k}','${v}')">${t}</button>`).join('')}</div>`;
  return `<div class="card" id="layCard"><h3>${I('printer')} تصميم الفواتير والمطبوعات</h3><p class="mute small" style="margin-top:-6px">قالب واحد لكل الفواتير والوصولات: اختر الشعار ومكانه ومكان التاريخ ومعلومات المحل، والمعاينة تتغير مباشرة.</p>
  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px"><div>
+ <label>اسم المحل (يظهر في الفواتير والملصقات وأعلى البرنامج)</label><input value="${esc(s.shop)}" oninput="setShop('shop',this.value)">
+ <div class="row"><div><label>الهاتف</label><input value="${esc(s.phone)}" oninput="setShop('phone',this.value)"></div><div><label>العنوان</label><input value="${esc(s.address)}" oninput="setShop('address',this.value)"></div></div>
+ <label>العبارة في أسفل الفاتورة</label><input value="${esc(s.footer)}" oninput="setShop('footer',this.value)">
  <label>شعار المحل (اللوغو)</label><div class="imgpick"><div class="imgbox" style="background:#fff">${s.logo?`<img src="${s.logo}" style="object-fit:contain;padding:6px">`:I('image',30)}</div><div style="display:grid;gap:8px;flex:1"><label class="btn sec" style="margin:0">${I('upload')} ${s.logo?'تغيير الشعار':'تحميل الشعار'}<input type="file" accept="image/*" style="display:none" onchange="logoFile(this.files[0])"></label>${s.logo?`<button class="btn sec sm" onclick="db.settings.logo='';save();refreshLay()">${I('trash')} إزالة الشعار</button>`:''}</div></div>
  <label>مكان الشعار</label>${seg('logoPos',[['right','يمين'],['center','وسط'],['left','يسار'],['none','بدون شعار']])}
  <label>حجم الشعار</label>${seg('logoSize',[['s','صغير'],['m','متوسط'],['l','كبير']])}
  <label>مكان معلومات المحل</label>${seg('infoPos',[['right','يمين'],['center','وسط'],['left','يسار']])}
  <label>مكان التاريخ</label>${seg('datePos',[['right','أعلى يمين'],['center','أعلى وسط'],['left','أعلى يسار'],['under','تحت العنوان'],['bottom','أسفل الصفحة']])}
  <label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin-top:16px"><input type="checkbox" style="width:auto" ${L.lblLogo?'checked':''} onchange="setLay('lblLogo',this.checked)"> إظهار الشعار على ملصقات الميزان</label>
+ <details style="margin-top:16px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:10px 14px"><summary style="cursor:pointer;font-weight:600">${I('edit',16)} تغيير كلمات الفاتورة</summary><p class="mute small">اكتب الكلمة التي تريدها، واترك الخانة فارغة لاستعمال الكلمة الأصلية.</p>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">${Object.keys(TXT_DEF).map(k=>`<div><label style="margin:4px 0">${TXT_LBL[k]}</label><input placeholder="${esc(TXT_DEF[k])}" value="${esc((s.texts||{})[k]||'')}" oninput="setTxt('${k}',this.value)"></div>`).join('')}</div>
+ <button class="btn sec sm" style="margin-top:10px" onclick="if(confirm('إرجاع كل الكلمات الأصلية؟')){db.settings.texts={};save();refreshLay()}">${I('undo',14)} إرجاع الكلمات الأصلية</button></details>
  <label>صيغة المعاينة</label><div class="segs"><button class="${pvFmt==='a4'?'on':''}" onclick="pvFmt='a4';refreshLay()">ورقة A4</button><button class="${pvFmt==='ticket'?'on':''}" onclick="pvFmt='ticket';refreshLay()">تذكرة 80 مم</button></div>
  </div><div class="pvwrap"><div class="pvpage pdoc" id="pvDoc"></div></div></div></div>`}
 function renderPv(){const d=$('#pvDoc');if(!d)return;const inv={type:'sale',no:'F'+new Date().getFullYear()+'-00001',date:dstr(),time:tstr(),user:me?me.name:'',partyName:'زبون تجريبي',items:[{name:'طلاء مائي أبيض 25 كغ',qty:2,unit:'سطل',price:4200},{name:'طلاء مائي ملوّن',qty:3.25,unit:'كغ',price:220,color:'RAL 5015 أزرق سماوي',pdate:dstr()},{name:'رولو دهان 25 سم',qty:1,unit:'قطعة',price:600}],sub:9715,discount:0,total:9715,paid:9715};
@@ -890,22 +947,22 @@ function printHTML(html,fmt){const a=$('#printArea'),s=db.settings;fmt=fmt||s.pr
 function shopHead(meta={}){const s=db.settings,L=lay();const slots={right:[],center:[],left:[]};const hs={s:42,m:66,l:92}[L.logoSize]||66;
  if(s.logo&&L.logoPos!=='none'&&slots[L.logoPos])slots[L.logoPos].push(`<img class="plogo" src="${s.logo}" style="height:${hs}px">`);
  const ids=[s.rc&&'RC: '+s.rc,s.nif&&'NIF: '+s.nif,s.nis&&'NIS: '+s.nis,s.art&&'A.I: '+s.art].filter(Boolean).join(' — ');
- slots[L.infoPos||'right'].push(`<div class="pshop"><h2>${esc(s.shop)}</h2>${s.address?`<div>${esc(s.address)}</div>`:''}${s.phone?`<div>الهاتف: ${esc(s.phone)}</div>`:''}${ids?`<div style="font-size:10.5px">${esc(ids)}</div>`:''}</div>`);
- if(meta.date&&slots[L.datePos])slots[L.datePos].push(`<div class="pdate">التاريخ: <b>${meta.date}</b>${meta.time?' — '+meta.time:''}</div>`);
+ slots[L.infoPos||'right'].push(`<div class="pshop"><h2>${esc(s.shop)}</h2>${s.address?`<div>${esc(s.address)}</div>`:''}${s.phone?`<div>${esc(T('phone'))}: ${esc(s.phone)}</div>`:''}${ids?`<div style="font-size:10.5px">${esc(ids)}</div>`:''}</div>`);
+ if(meta.date&&slots[L.datePos])slots[L.datePos].push(`<div class="pdate">${esc(T('date'))}: <b>${meta.date}</b>${meta.time?' — '+meta.time:''}</div>`);
  return `<div class="ph3"><div class="sR">${slots.right.join('')}</div><div class="sC">${slots.center.join('')}</div><div class="sL">${slots.left.join('')}</div></div>`}
-function dateAt(pos,meta){return lay().datePos===pos&&meta.date?`<div class="pdate" style="text-align:center;margin:${pos==='under'?'-4px 0 10px':'12px 0 0'}">التاريخ: <b>${meta.date}</b>${meta.time?' — '+meta.time:''}</div>`:''}
-function invHTML(inv,o={}){const s=db.settings,fmt=o.fmt||((o.forceA4||inv.type==='proforma'||inv.type==='purchase')?'a4':s.printFmt),noP=o.noPrices,title=o.title||TYPES[inv.type];
+function dateAt(pos,meta){return lay().datePos===pos&&meta.date?`<div class="pdate" style="text-align:center;margin:${pos==='under'?'-4px 0 10px':'12px 0 0'}">${esc(T('date'))}: <b>${meta.date}</b>${meta.time?' — '+meta.time:''}</div>`:''}
+function invHTML(inv,o={}){const s=db.settings,fmt=o.fmt||((o.forceA4||inv.type==='proforma'||inv.type==='purchase')?'a4':s.printFmt),noP=o.noPrices,title=o.title||T(inv.type);
  const c=inv.type==='sale'&&inv.partyId?db.customers.find(x=>x.id===inv.partyId):null;const cl=inv.client||{};const tva=+s.tva||0;const ht=r2(inv.total/(1+tva/100));const meta={date:inv.date,time:inv.time};
- const html=`${shopHead(meta)}<div class="ptitle">${title}<br><span style="font-size:13px">رقم: ${inv.no}</span></div>${dateAt('under',meta)}
- <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div>${inv.type==='purchase'?'المورد':'الزبون'}: <b>${esc(inv.partyName)||'زبون نقدي'}</b>${cl.phone?`<br>الهاتف: ${esc(cl.phone)}`:''}${cl.addr?`<br>العنوان: ${esc(cl.addr)}`:''}${cl.nif?`<br>NIF/RC: ${esc(cl.nif)}`:''}</div><div>${inv.ref?`مرجع الفاتورة: ${inv.ref}`:''}${inv.validUntil?`<b>صالحة إلى غاية: ${inv.validUntil}</b>`:''}</div></div>
- <table><thead><tr><th>#</th><th>البيان</th><th>الكمية</th>${noP?'':'<th>السعر</th><th>المبلغ</th>'}</tr></thead><tbody>${inv.items.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.name)}${l.color?`<br><small>اللون: ${esc(l.color)}${l.pdate?' — إنتاج: '+l.pdate:''}</small>`:''}</td><td>${fmtQty(l.qty,l.unit)} ${esc(l.unit||'')}</td>${noP?'':`<td>${num(l.price)}${l.unit==='كغ'?'<small>/كغ</small>':''}</td><td>${num(l.qty*l.price)}</td>`}</tr>`).join('')}</tbody></table>
- ${noP?'':`<table class="ptot" style="width:${fmt==='a4'?'45%':'100%'};margin-top:8px;margin-right:auto">${inv.discount?`<tr><td>المجموع</td><td>${money(inv.sub)}</td></tr><tr><td>التخفيض</td><td>- ${money(inv.discount)}</td></tr>`:''}${tva&&fmt==='a4'?`<tr><td>المبلغ HT</td><td>${money(ht)}</td></tr><tr><td>TVA ${tva}%</td><td>${money(inv.total-ht)}</td></tr>`:''}<tr><td><b>${tva&&fmt==='a4'?'المبلغ الإجمالي TTC':'الصافي للدفع'}</b></td><td><b style="font-size:15px">${money(inv.total)}</b></td></tr>
- ${inv.type!=='proforma'?`<tr><td>${inv.type==='return'?'المُرجَع نقداً':'المدفوع'}</td><td>${money(inv.paid)}</td></tr>${inv.type!=='return'&&inv.total-inv.paid>0?`<tr><td>المتبقي (دين)</td><td>${money(inv.total-inv.paid)}</td></tr>`:''}`:''}${c?`<tr><td>رصيد الزبون الحالي</td><td>${money(c.balance)}</td></tr>`:''}</table>`}
- ${inv.type==='proforma'?`<div style="margin-top:12px;font-size:12px">${inv.terms?`<b>شروط الدفع:</b> ${esc(inv.terms)}<br>`:''}${inv.note?`<b>ملاحظات:</b> ${esc(inv.note)}<br>`:''}هذه فاتورة شكلية (عرض سعر) ولا تُعتبر فاتورة نهائية. الأسعار صالحة إلى غاية ${inv.validUntil}.</div>`:''}
- ${fmt==='a4'?`<div class="psign"><div>إمضاء الزبون</div><div>الختم والإمضاء</div></div>`:''}${dateAt('bottom',meta)}<div style="text-align:center;margin-top:14px;font-size:11px">${esc(s.footer)}<br>البائع: ${esc(inv.user)}</div>`;
+ const html=`${shopHead(meta)}<div class="ptitle">${esc(title)}<br><span style="font-size:13px">${esc(T('no'))}: ${inv.no}</span></div>${dateAt('under',meta)}
+ <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div>${esc(T(inv.type==='purchase'?'supplier':'customer'))}: <b>${esc(inv.partyName)||esc(T('cash_customer'))}</b>${cl.phone?`<br>${esc(T('phone'))}: ${esc(cl.phone)}`:''}${cl.addr?`<br>العنوان: ${esc(cl.addr)}`:''}${cl.nif?`<br>NIF/RC: ${esc(cl.nif)}`:''}</div><div>${inv.ref?`مرجع الفاتورة: ${inv.ref}`:''}${inv.validUntil?`<b>صالحة إلى غاية: ${inv.validUntil}</b>`:''}</div></div>
+ <table><thead><tr><th>#</th><th>${esc(T('col_item'))}</th><th>${esc(T('col_qty'))}</th>${noP?'':`<th>${esc(T('col_price'))}</th><th>${esc(T('col_amount'))}</th>`}</tr></thead><tbody>${inv.items.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.name)}${l.color?`<br><small>${esc(T('color'))}: ${esc(l.color)}${l.pdate?' — إنتاج: '+l.pdate:''}</small>`:''}</td><td>${fmtQty(l.qty,l.unit)} ${esc(l.unit||'')}</td>${noP?'':`<td>${num(l.price)}${l.unit==='كغ'?'<small>/كغ</small>':''}</td><td>${num(l.qty*l.price)}</td>`}</tr>`).join('')}</tbody></table>
+ ${noP?'':`<table class="ptot" style="width:${fmt==='a4'?'45%':'100%'};margin-top:8px;margin-right:auto">${inv.discount?`<tr><td>${esc(T('subtotal'))}</td><td>${money(inv.sub)}</td></tr><tr><td>${esc(T('discount'))}</td><td>- ${money(inv.discount)}</td></tr>`:''}${tva&&fmt==='a4'?`<tr><td>المبلغ HT</td><td>${money(ht)}</td></tr><tr><td>TVA ${tva}%</td><td>${money(inv.total-ht)}</td></tr>`:''}<tr><td><b>${tva&&fmt==='a4'?'المبلغ الإجمالي TTC':esc(T('net'))}</b></td><td><b style="font-size:15px">${money(inv.total)}</b></td></tr>
+ ${inv.type!=='proforma'?`<tr><td>${inv.type==='return'?'المُرجَع نقداً':esc(T('paid'))}</td><td>${money(inv.paid)}</td></tr>${inv.type!=='return'&&inv.total-inv.paid>0?`<tr><td>${esc(T('rest'))}</td><td>${money(inv.total-inv.paid)}</td></tr>`:''}`:''}${c?`<tr><td>${esc(T('balance'))}</td><td>${money(c.balance)}</td></tr>`:''}</table>`}
+ ${inv.type==='proforma'?`<div style="margin-top:12px;font-size:12px">${inv.terms?`<b>شروط الدفع:</b> ${esc(inv.terms)}<br>`:''}${inv.note?`<b>ملاحظات:</b> ${esc(inv.note)}<br>`:''}${esc(T('proforma_note'))} الأسعار صالحة إلى غاية ${inv.validUntil}.</div>`:''}
+ ${fmt==='a4'?`<div class="psign"><div>${esc(T('sign_customer'))}</div><div>${esc(T('sign_shop'))}</div></div>`:''}${dateAt('bottom',meta)}<div style="text-align:center;margin-top:14px;font-size:11px">${esc(s.footer)}<br>${esc(T('seller'))}: ${esc(inv.user)}</div>`;
  return {html,fmt}}
 function printInv(inv,o={}){const r=invHTML(inv,o);printHTML(r.html,r.fmt)}
-function printPay(y){const m={date:y.date,time:y.time};printHTML(`${shopHead(m)}<div class="ptitle">وصل ${y.kind==='customer'?'استلام دفعة':'دفع لمورد'}<br><span style="font-size:13px">رقم: ${y.no}</span></div>${dateAt('under',m)}<p>${y.kind==='customer'?'استلمنا من السيد(ة)':'دفعنا إلى'}: <b>${esc(y.partyName)}</b></p><p>مبلغ: <b style="font-size:16px">${money(y.amount)}</b></p>${y.note?`<p>ملاحظة: ${esc(y.note)}</p>`:''}<p>الرصيد المتبقي بعد الدفع: <b>${money(y.after)}</b></p><div class="psign"><div>المستلم</div><div>الإمضاء</div></div>${dateAt('bottom',m)}`)}
+function printPay(y){const m={date:y.date,time:y.time};printHTML(`${shopHead(m)}<div class="ptitle">${esc(T(y.kind==='customer'?'pay_in':'pay_out'))}<br><span style="font-size:13px">${esc(T('no'))}: ${y.no}</span></div>${dateAt('under',m)}<p>${y.kind==='customer'?'استلمنا من السيد(ة)':'دفعنا إلى'}: <b>${esc(y.partyName)}</b></p><p>مبلغ: <b style="font-size:16px">${money(y.amount)}</b></p>${y.note?`<p>ملاحظة: ${esc(y.note)}</p>`:''}<p>الرصيد المتبقي بعد الدفع: <b>${money(y.after)}</b></p><div class="psign"><div>المستلم</div><div>الإمضاء</div></div>${dateAt('bottom',m)}`)}
 function printDay(d){const s=stats(d,d);const inv=db.invoices.filter(i=>i.date===d&&i.type!=='proforma');const m={date:d};
  printHTML(`${shopHead(m)}<div class="ptitle">تقرير إقفال اليوم (Z)<br><span style="font-size:13px">${d}</span></div><table class="ptot">${[['عدد فواتير البيع',s.count],['إجمالي المبيعات',money(s.sales)],['المرتجعات',money(s.returns)],['صافي المداخيل',money(s.net)],['مبيعات بالدين',money(s.credit)],['الربح الإجمالي',money(s.gross)],['المصاريف',money(s.exp)],['الربح الصافي',money(s.profit)],['النقد الداخل',money(s.cashIn)],['النقد الخارج',money(s.cashOut)],['صافي النقد في الصندوق',money(s.cash)]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</table>
  <h3 style="margin-top:12px">الفواتير</h3><table><tr><th>الرقم</th><th>النوع</th><th>المبلغ</th></tr>${inv.map(i=>`<tr><td>${i.no}</td><td>${TYPES[i.type]}</td><td>${num(i.total)}</td></tr>`).join('')}</table><p style="font-size:11px">طُبع بواسطة: ${esc(me.name)} — ${tstr()}</p>`)}
@@ -934,17 +991,17 @@ function syncCapture(){if(!syncOn()||SYNC.applying)return;const cur=curEntities(
  if(!changes.length)return;
  for(let i=0;i<changes.length;i+=60)SYNC.outbox.push({op_id:SYNC.cfg.device+'-'+uid(),changes:changes.slice(i,i+60)});
  lsSet('decorpro_snap',SYNC.snap);if(!lsSet('decorpro_outbox',SYNC.outbox))toast('ذاكرة المزامنة ممتلئة — اتصل بالإنترنت','err');
- clearTimeout(SYNC.kick);SYNC.kick=setTimeout(syncNow,400);syncBadge()}
+ syncSoon(120);syncBadge()}
 async function rpc(fn,args){const r=await fetch(CLOUD.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CLOUD.apikey,'Content-Type':'application/json'},body:JSON.stringify(args)});
  const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
 async function syncNow(){if(!syncOn()||SYNC.busy)return;if(navigator.onLine===false){SYNC.state='offline';syncBadge();return}SYNC.busy=true;
  try{
   while(SYNC.outbox.length){const batch=SYNC.outbox.slice(0,8).map(op=>({op_id:op.op_id,changes:op.changes.map(ch=>ch.coll==='img'&&!ch.deleted?Object.assign({},ch,{data:{d:imgs[ch.id]||''}}):ch)}));
-   await rpc('dp_push',{p_key:SYNC.cfg.key,p_device:SYNC.cfg.device,p_ops:batch});SYNC.outbox.splice(0,batch.length);lsSet('decorpro_outbox',SYNC.outbox)}
+   await rpc('dp_push',{p_key:SYNC.cfg.key,p_device:SYNC.cfg.device,p_ops:batch});SYNC.outbox.splice(0,batch.length);lsSet('decorpro_outbox',SYNC.outbox);SYNC.pushed=true}
   let got;do{got=await rpc('dp_pull',{p_key:SYNC.cfg.key,p_since:SYNC.cfg.cursor||0,p_limit:300});if(got&&got.length)syncApply(got)}while(got&&got.length>=300);
-  SYNC.state='ok';SYNC.err='';SYNC.lastOk=Date.now()
+  SYNC.state='ok';SYNC.err='';SYNC.lastOk=Date.now();if(SYNC.pushed){SYNC.pushed=false;rtNotify()}
  }catch(e){SYNC.state=navigator.onLine===false?'offline':'error';SYNC.err=String(e.message||e);if(/bad_key/.test(SYNC.err)){SYNC.state='badkey'}}
- SYNC.busy=false;syncBadge()}
+ SYNC.busy=false;syncBadge();if(SYNC.again||SYNC.outbox.length&&SYNC.state==='ok'){SYNC.again=false;syncSoon(50)}}
 function syncApply(rows){const pend=new Set();SYNC.outbox.forEach(op=>op.changes.forEach(ch=>pend.add(ch.coll+'|'+ch.id)));let touched=false;SYNC.applying=true;
  try{rows.forEach(r=>{SYNC.cfg.cursor=Math.max(SYNC.cfg.cursor||0,+r.rev);if(pend.has(r.coll+'|'+r.id))return;const c=r.coll;SYNC.snap[c]=SYNC.snap[c]||{};touched=true;
   if(c==='img'){if(r.deleted||!r.data||!r.data.d){idbPut(r.id,null);delete SYNC.snap.img[r.id]}else{idbPut(r.id,r.data.d);SYNC.snap.img[r.id]=snapOf('img',r.data)}return}
@@ -955,8 +1012,20 @@ function syncApply(rows){const pend=new Set();SYNC.outbox.forEach(op=>op.changes
  if(touched)syncRefreshUI()}
 function syncRefreshUI(){if(!me)return;buildNav();const busy=$('#modal').style.display==='flex'||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.closest('main'));
  if(view==='pos'){if(!busy||document.activeElement.id==='scan'){renderPosList()}return}if(busy){SYNC.dirtyView=true;return}V[view]()}
-function syncStart(){clearInterval(SYNC.timer);SYNC.timer=setInterval(()=>{if(document.visibilityState!=='hidden')syncNow()},6000);syncNow()}
-window.addEventListener('online',()=>syncNow());window.addEventListener('offline',()=>{SYNC.state='offline';syncBadge()});
+function syncSoon(ms){clearTimeout(SYNC.kick);SYNC.kick=setTimeout(()=>{if(SYNC.busy){SYNC.again=true}else syncNow()},ms||100)}
+function syncStart(){clearInterval(SYNC.timer);SYNC.timer=setInterval(()=>{if(document.visibilityState!=='hidden'&&Date.now()-(SYNC.lastOk||0)>(RT.ok?15000:2500))syncNow()},1000);syncNow();rtConnect()}
+/* إشعار فوري بين الأجهزة (Supabase Realtime Broadcast) */
+const RT={ws:null,ref:0,topic:'',hb:null,ok:false,retry:0};
+async function rtTopic(){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('decorpro:'+SYNC.cfg.key));return 'realtime:dp-'+[...new Uint8Array(b)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function rtConnect(){if(!syncOn()||RT.ws||!window.WebSocket)return;try{RT.topic=await rtTopic()}catch(e){return}
+ let ws;try{ws=new WebSocket(CLOUD.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(CLOUD.apikey)+'&vsn=1.0.0')}catch(e){return}RT.ws=ws;
+ ws.onopen=()=>{RT.retry=0;rtSend(RT.topic,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}});clearInterval(RT.hb);RT.hb=setInterval(()=>rtSend('phoenix','heartbeat',{}),25000)};
+ ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.topic!==RT.topic)return;if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok'){RT.ok=true;syncBadge()}
+  if(m.event==='broadcast'&&m.payload&&m.payload.event==='changed'&&(!m.payload.payload||m.payload.payload.dev!==SYNC.cfg.device))syncSoon(60)};
+ ws.onclose=()=>{clearInterval(RT.hb);RT.ws=null;RT.ok=false;if(syncOn()){RT.retry=Math.min(RT.retry+1,6);setTimeout(rtConnect,800*2**RT.retry)}};ws.onerror=()=>{try{ws.close()}catch(e){}}}
+function rtSend(topic,event,payload){try{if(RT.ws&&RT.ws.readyState===1)RT.ws.send(JSON.stringify({topic,event,payload,ref:String(++RT.ref)}))}catch(e){}}
+function rtNotify(){if(RT.ok)rtSend(RT.topic,'broadcast',{type:'broadcast',event:'changed',payload:{dev:SYNC.cfg.device}})}
+window.addEventListener('online',()=>{syncNow();rtConnect()});window.addEventListener('focus',()=>syncSoon(30));window.addEventListener('offline',()=>{SYNC.state='offline';syncBadge()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
 function syncBadge(){const e=$('#syncChip');if(!e)return;if(!syncOn()){e.style.display='none';return}e.style.display='';const n=SYNC.outbox.length;
  const [cls,txt]=SYNC.state==='ok'&&!n?['on','متزامن']:SYNC.state==='offline'?['warn',`بدون إنترنت${n?' — '+n+' في الانتظار':''}`]:SYNC.state==='badkey'?['err','مفتاح الربط غير صالح']:SYNC.state==='error'?['err','خطأ في المزامنة']:['warn',n?`جارٍ الإرسال (${n})`:'جارٍ المزامنة'];
@@ -965,7 +1034,7 @@ function randKey(n=32){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxy
 async function syncEnable(existingKey){const key=existingKey||randKey();try{const r=await rpc('dp_init',{p_key:key});
   if(r==='created'||existingKey){SYNC.cfg={key,device:existingKey?'P'+randKey(2).toUpperCase():'P',cursor:0};lsSet('decorpro_sync',SYNC.cfg);if(existingKey){SYNC.snap={};lsSet('decorpro_snap',{})}else{SYNC.snap={};syncCapture()}syncStart();toast(existingKey?'تم الربط بالمحل':'تم تفعيل المزامنة ورفع بيانات المحل','ok');V.settings()}
   else{toast('يوجد محل مربوط بهذه القاعدة. استعمل «ربط بمحل موجود» وأدخل مفتاحه','err')}}catch(e){toast(/bad_key/.test(e.message)?'المفتاح غير صحيح':'تعذّر الاتصال بالإنترنت: '+e.message,'err')}}
-function syncDisable(){if(!confirm('إيقاف المزامنة على هذا الجهاز؟ البيانات المحلية تبقى كما هي.'))return;clearInterval(SYNC.timer);SYNC.cfg=null;localStorage.removeItem('decorpro_sync');localStorage.removeItem('decorpro_snap');localStorage.removeItem('decorpro_outbox');SYNC.snap={};SYNC.outbox=[];syncBadge();V.settings()}
+function syncDisable(){if(!confirm('إيقاف المزامنة على هذا الجهاز؟ البيانات المحلية تبقى كما هي.'))return;try{RT.ws&&RT.ws.close()}catch(e){}clearInterval(SYNC.timer);SYNC.cfg=null;localStorage.removeItem('decorpro_sync');localStorage.removeItem('decorpro_snap');localStorage.removeItem('decorpro_outbox');SYNC.snap={};SYNC.outbox=[];syncBadge();V.settings()}
 function pairLink(){return CLOUD.appUrl+'#pair='+encodeURIComponent(SYNC.cfg.key)}
 function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function showPairQR(){const link=pairLink();modal(`${I('phone')} ربط هاتف بالمحل`,`<div class="center"><p class="mute small" style="line-height:1.9">1. افتح الكاميرا في الهاتف وامسح هذا الرمز، أو افتح الرابط أسفله.<br>2. سيفتح تطبيق ديكور برو على الهاتف ويرتبط بالمحل تلقائياً.<br>3. ادخل برمز المستخدم (رمز المدير أو العامل).</p><div id="qrBox" style="display:inline-block;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;min-width:240px;min-height:240px"></div>
@@ -1015,6 +1084,13 @@ function purchaseScan(code){const p=db.products.find(x=>String(x.barcode)===code
 function productScan(code){const p=db.products.find(x=>String(x.barcode)===code);if(p){productModal(p.id);toast('المنتج موجود: '+p.name,'ok')}else{productModal(null,null,{barcode:code});toast('كود جديد — أدخل معلومات المنتج','warn')}}
 
 /* ================== بدء التشغيل ================== */
+function setupLocal(){try{localStorage.setItem('decorpro_local','1')}catch(e){}showLogin()}
+function setupImport(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products||!d.users)throw 0;const im=d._images||{};delete d._images;localStorage.setItem(KEY,JSON.stringify(d));localStorage.setItem('decorpro_local','1');Object.keys(im).forEach(k=>idbPut(k,im[k]));toast('تم استرجاع بيانات المحل ✓','ok');setTimeout(()=>location.reload(),700)}catch(e){toast('ملف النسخة الاحتياطية غير صالح','err')}};r.readAsText(f)}
+let instEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;const b=$('#instBtn');if(b)b.disabled=false});
+window.addEventListener('appinstalled',()=>{instEvt=null;toast('تم تثبيت البرنامج على الحاسوب ✓','ok')});
+async function installApp(){if(!instEvt)return toast('افتح البرنامج من Microsoft Edge أو Chrome، ثم من القائمة (…) اختر «التطبيقات ← تثبيت هذا الموقع كتطبيق»','warn');instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null}
+function installCard(){if(!/^https?:/.test(location.protocol))return `<div class="card" id="instCard"><h3>${I('download')} البرنامج كتطبيق على الحاسوب</h3><p class="mute small" style="line-height:1.9">للحصول على شريط نافذة منظم (تصغير، تكبير، إغلاق) وتحديثات تلقائية، ثبّت البرنامج من رابطه: <b style="direction:ltr;display:inline-block">${CLOUD.appUrl}</b><br>1) خذ نسخة احتياطية أسفل هذه الصفحة. 2) افتح الرابط في Edge واضغط «تثبيت». 3) في أول شاشة اختر «استرجاع نسخة احتياطية».</p></div>`;
+ return `<div class="card" id="instCard"><h3>${I('download')} تثبيت البرنامج على هذا الحاسوب</h3><p class="mute small">يصبح برنامجاً مستقلاً بأيقونة على سطح المكتب، بشريط نافذة منظم، ويتحدث تلقائياً.</p><button class="btn" id="instBtn" onclick="installApp()">${I('download')} تثبيت الآن</button></div>`}
 function showPair(){$('#login').style.display='none';$('#pairScr').style.display='flex'}
 function showLogin(){$('#pairScr').style.display='none';$('#login').style.display='';$('#lgShop').textContent=db.settings.shop||'مرحباً بك';setTimeout(()=>$('#pin').focus(),50)}
 function applyFx(){if(db.settings.fx===undefined&&navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)db.settings.fx=false;document.body.classList.toggle('nofx',db.settings.fx===false)}
@@ -1023,7 +1099,7 @@ syncInit();
 (function boot(){const hp=location.hash.match(/pair=([^&]+)/),hosted=/^https?:/.test(location.protocol);
  if(hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(hp){showPair();pairDevice(decodeURIComponent(hp[1]));return}
- if(hosted&&!syncOn()){showPair();return}
+ if(hosted&&!syncOn()&&!localStorage.getItem('decorpro_local')){showPair();return}
  showLogin()})();
 window.addEventListener('hashchange',()=>{const hp=location.hash.match(/pair=([^&]+)/);if(hp){if(me)return toast('سجّل الخروج أولاً لإعادة الربط','warn');showPair();pairDevice(decodeURIComponent(hp[1]))}});
 
